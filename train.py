@@ -55,10 +55,10 @@ def gradient_descent(x, y, learning_rate=0.1, max_iterations=100000, tolerance=1
 
 		if iteration % 500 == 0:
 			cost = compute_cost(x, y, theta0, theta1)
-			print(f"iter {iteration:5d}  cost = {cost:.2f}")
+			#print(f"iter {iteration:5d}  cost = {cost:.2f}")
 
 		if abs(tmp0) < tolerance and abs(tmp1) < tolerance:
-			print(f"converged after {iteration + 1} iterations")
+			#print(f"converged after {iteration + 1} iterations")
 			break
 
 	return theta0, theta1
@@ -71,10 +71,9 @@ def main():
 	km, price = load_data("data.csv")
 	scaled_km, lowest, highest = normalize(km)
 	theta0_normalized, theta1_normalized = gradient_descent(scaled_km, price)
-	print(f"normalized thetas: theta0 = {theta0_normalized:.4f}, theta1 = {theta1_normalized:.4f}")
-
+	#print(f"normalized thetas: theta0 = {theta0_normalized:.4f}, theta1 = {theta1_normalized:.4f}")
 	theta0, theta1 = denormalize(theta0_normalized, theta1_normalized, lowest, highest)
-	print(f"final thetas:	  theta0 = {theta0:.4f}, theta1 = {theta1:.6f}")
+	#print(f"final thetas:	  theta0 = {theta0:.4f}, theta1 = {theta1:.6f}")
 
 	save_thetas(theta0, theta1)
 	print("saved to thetas.json")
